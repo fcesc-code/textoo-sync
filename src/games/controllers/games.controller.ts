@@ -48,7 +48,7 @@ export class GamesController {
     });
   }
 
-  @Post('/static/game')
+  @Post('/static/game/:gameId')
   // @ApiBearerAuth('access_token')
   // @UseGuards(AuthGuard('jwt'))
   async createGame(
@@ -64,7 +64,7 @@ export class GamesController {
     });
   }
 
-  @Delete('/:gameId')
+  @Delete('/static/game/:gameId')
   // @ApiBearerAuth('access_token')
   // @UseGuards(AuthGuard('jwt'))
   async deleteGame(

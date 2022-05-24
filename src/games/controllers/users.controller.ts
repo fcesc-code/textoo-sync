@@ -35,7 +35,7 @@ export class UsersController {
   @Get('/static/users/:gameId/:userId')
   // @ApiBearerAuth('access_token')
   // @UseGuards(AuthGuard('jwt'))
-  async getGameScoresOnce(
+  async getGameUserOnce(
     @Res() res,
     @Param('gameId', ValidGameKeyPipe) gameId: string,
     @Param('userId') userId: string,
@@ -44,17 +44,17 @@ export class UsersController {
     return res.status(HttpStatus.OK).json(data);
   }
 
-  @Get('/live/scores/:gameId/:userId')
-  // @ApiBearerAuth('access_token')
-  // @UseGuards(AuthGuard('jwt'))
-  async getGameUserScoresStream(
-    @Res() res,
-    @Param('gameId', ValidGameKeyPipe) gameId: string,
-    @Param('userId') userId: string,
-  ): Promise<any[]> {
-    const data = await this.gamesDB.listenGameScore(gameId, userId);
-    return res.status(HttpStatus.OK).json(data);
-  }
+  // @Get('/live/scores/:gameId/:userId')
+  // // @ApiBearerAuth('access_token')
+  // // @UseGuards(AuthGuard('jwt'))
+  // async getGameUserScoresStream(
+  //   @Res() res,
+  //   @Param('gameId', ValidGameKeyPipe) gameId: string,
+  //   @Param('userId') userId: string,
+  // ): Promise<any[]> {
+  //   const data = await this.gamesDB.listenGameScore(gameId, userId);
+  //   return res.status(HttpStatus.OK).json(data);
+  // }
 
   @Post('/static/users/:gameId')
   // @ApiBearerAuth('access_token')
@@ -71,7 +71,7 @@ export class UsersController {
     });
   }
 
-  @Delete('/static/users/:gameId')
+  @Delete('/static/users/:gameId/:userId')
   // @ApiBearerAuth('access_token')
   // @UseGuards(AuthGuard('jwt'))
   async removeUserFromGame(
