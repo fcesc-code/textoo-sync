@@ -14,34 +14,11 @@ async function bootstrap() {
     privateKey: FB_KEYS.private_key,
   };
 
-  const WHITELIST = [
-    'https://textoo-fcd1f.web.app/',
-    'https://textoo-fcd1f.web.app',
-    'http://localhost:4200/',
-    'http://localhost:4200',
-    '*',
-    undefined,
-  ];
+  const WHITELIST = ['https://textoo-fcd1f.web.app', 'http://localhost:4200'];
   const corsOptions = {
-    origin: function (origin, callback) {
-      console.log(origin);
-      if (WHITELIST.filter((x) => x && x.startsWith(origin))) {
-        console.log('The CORS policy for this site allow access from ', origin);
-        callback(null, true);
-      } else {
-        console.log(
-          '\n\n\nThe CORS policy for this site does not allow access from ',
-          origin,
-        );
-        callback(
-          new Error(
-            '\n\n\n\n\n The CORS policy for this site does not allow access from ' +
-              origin,
-          ),
-          false,
-        );
-      }
-    },
+    // requests without origin (same site, curl, server to server) are allowed
+    origin: (origin, callback) =>
+      callback(null, !origin || WHITELIST.includes(origin)),
     allowedHeaders: [
       'origin',
       'x-requested-with',
