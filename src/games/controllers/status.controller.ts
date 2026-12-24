@@ -43,7 +43,7 @@ export class StatusController {
   @Put('/static/status/:gameId')
   // @ApiBearerAuth('access_token')
   // @UseGuards(AuthGuard('jwt'))
-  async updateGameRecord(
+  async updateStatus(
     @Res() res,
     @Param('gameId', ValidGameKeyPipe) gameId: string,
     @Body() changes: any,
