@@ -48,7 +48,7 @@ export class StatusController {
     @Param('gameId', ValidGameKeyPipe) gameId: string,
     @Body() changes: any,
   ): Promise<any> {
-    const data = await this.gamesDB.updateGameStatus(gameId, changes.values);
+    const data = await this.gamesDB.updateGameStatus(gameId, changes);
     return res.status(HttpStatus.OK).json({
       message: 'Status successfully updated in game',
       status: data,
