@@ -1,37 +1,37 @@
 import { Injectable } from '@nestjs/common';
-import * as admin from 'firebase-admin';
+import { getDatabase } from 'firebase-admin/database';
 import { gameScore, gameUser } from '../dtos/game.dto';
 
 @Injectable()
 export class GameRecordsService {
   deleteGame(ref: string) {
-    return admin.database().ref(ref).remove();
+    return getDatabase().ref(ref).remove();
     // return admin.firestore().collection(ref).delete();
   }
 
   getGame(ref: string) {
-    return admin.database().ref(ref).get();
+    return getDatabase().ref(ref).get();
     // return admin.firestore().collection(ref).doc(id).get();
   }
 
   // update(ref: string, id: string, data: any) {
-  //   return admin.database().ref(ref).child(id).update(data);
+  //   return getDatabase().ref(ref).child(id).update(data);
   //   // return admin.firestore().collection(ref).doc(id).update(data);
   // }
 
   createGame(ref: string, data: any) {
     console.log('entering create game service');
-    return admin.database().ref(ref).push(data);
+    return getDatabase().ref(ref).push(data);
     // return admin.firestore().collection(ref).add(data);
   }
 
   // getAllGames(ref: string) {
-  //   return admin.database().ref(ref).once('value');
+  //   return getDatabase().ref(ref).once('value');
   //   // return admin.firestore().collection(ref).get();
   // }
 
   // deleteGame(ref: string, id: string) {
-  //   return admin.database().ref(ref).child(id).remove();
+  //   return getDatabase().ref(ref).child(id).remove();
   //   // return admin.firestore().collection(ref).get().then(snapshot => {
   //   //   snapshot.forEach(doc => {
   //   //     doc.ref.delete();
@@ -40,13 +40,12 @@ export class GameRecordsService {
   // }
 
   // createGame(ref: string, data: any) {
-  //   return admin.database().ref(ref).set(data);
+  //   return getDatabase().ref(ref).set(data);
   //   // return admin.firestore().collection(ref).add(data);
   // }
 
   listenGame(ref: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .on('value', (snapshot: any) => {
         console.log('service listenGame >>> update', snapshot.val());
@@ -60,8 +59,7 @@ export class GameRecordsService {
   }
 
   existsGame(ref: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .once('value')
       .then((snapshot) => {
@@ -73,16 +71,15 @@ export class GameRecordsService {
   }
 
   addUserToGame(ref: string, user: gameUser) {
-    return admin.database().ref(ref).child('users').push(user);
+    return getDatabase().ref(ref).child('users').push(user);
   }
 
   removeUserFromGame(ref: string, userId: string) {
-    return admin.database().ref(ref).child('users').child(userId).remove();
+    return getDatabase().ref(ref).child('users').child(userId).remove();
   }
 
   checkUserInGame(ref: string, userId: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .child('users')
       .once('value')
@@ -92,8 +89,7 @@ export class GameRecordsService {
   }
 
   listenUsersInGame(ref: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .child('users')
       .on('value', (snapshot: any) => {
@@ -103,12 +99,11 @@ export class GameRecordsService {
   }
 
   getGameStatus(ref: string) {
-    return admin.database().ref(ref).child('status').once('value');
+    return getDatabase().ref(ref).child('status').once('value');
   }
 
   listenGameStatus(ref: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .child('status')
       .on('value', (snapshot: any) => {
@@ -118,16 +113,15 @@ export class GameRecordsService {
   }
 
   updateGameStatus(ref: string, data: any) {
-    return admin.database().ref(ref).child('status').update(data);
+    return getDatabase().ref(ref).child('status').update(data);
   }
 
   updateGameScores(ref: string, userId: string, data: gameScore) {
-    return admin.database().ref(ref).child('scores').child(userId).update(data);
+    return getDatabase().ref(ref).child('scores').child(userId).update(data);
   }
 
   listenGameScores(ref: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .child('scores')
       .on('value', (snapshot: any) => {
@@ -137,8 +131,7 @@ export class GameRecordsService {
   }
 
   listenGameScore(ref: string, userId: string) {
-    return admin
-      .database()
+    return getDatabase()
       .ref(ref)
       .child('scores')
       .child(userId)
@@ -149,19 +142,14 @@ export class GameRecordsService {
   }
 
   getGameScores(ref: string) {
-    return admin.database().ref(ref).child('scores').once('value');
+    return getDatabase().ref(ref).child('scores').once('value');
   }
 
   getGameScore(ref: string, userId: string) {
-    return admin
-      .database()
-      .ref(ref)
-      .child('scores')
-      .child(userId)
-      .once('value');
+    return getDatabase().ref(ref).child('scores').child(userId).once('value');
   }
 
   createGameScore(ref: string, userId: string, data: gameScore) {
-    return admin.database().ref(ref).child('scores').child(userId).set(data);
+    return getDatabase().ref(ref).child('scores').child(userId).set(data);
   }
 }

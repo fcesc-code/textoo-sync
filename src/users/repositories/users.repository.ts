@@ -7,7 +7,7 @@ import { DB_USERS_COLLECTION } from '../../KEYS/BBDD.KEYS';
 @Injectable()
 export class UsersRepository {
   constructor(
-    @InjectModel(DB_USERS_COLLECTION)
+    @InjectModel(DB_USERS_COLLECTION, DB_USERS_COLLECTION)
     private UserModel: Model<UserDto>,
   ) {}
 

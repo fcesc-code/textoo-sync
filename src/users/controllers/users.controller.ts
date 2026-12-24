@@ -6,7 +6,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import { DB_USERS_COLLECTION } from 'src/KEYS/BBDD.KEYS';
+import { DB_USERS_COLLECTION } from '../../KEYS/BBDD.KEYS';
 import { UsersRepository } from '../repositories/users.repository';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBearerAuth } from '@nestjs/swagger';
