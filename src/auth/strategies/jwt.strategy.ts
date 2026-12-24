@@ -1,8 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { UserDto } from 'src/users/dtos/users.dtos';
-import { UsersRepository } from 'src/users/repositories/users.repository';
+import { UserDto } from '../../users/dtos/users.dtos';
+import { UsersRepository } from '../../users/repositories/users.repository';
 import { JWTPayload } from '../interfaces/auth.interfaces';
 import SECRET_KEY from '../../KEYS/SECRET.KEY';
 
