@@ -1,8 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
-import * as admin from 'firebase-admin';
-import { ServiceAccount } from 'firebase-admin';
+import { cert, initializeApp, ServiceAccount } from 'firebase-admin/app';
 import { DB_URI, FB_KEYS } from './KEYS/FIREBASE_KEYS';
 
 async function bootstrap() {
@@ -37,8 +36,8 @@ async function bootstrap() {
     optionSuccessStatus: 200,
   };
 
-  admin.initializeApp({
-    credential: admin.credential.cert(adminConfig),
+  initializeApp({
+    credential: cert(adminConfig),
     databaseURL: DB_URI,
   });
 
